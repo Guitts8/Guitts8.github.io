@@ -288,7 +288,7 @@ Pausa sozinho quando a aba sai de foco (`visibilitychange`), para não queimar b
 
 ### Efeitos (seção 14 do CSS)
 
-Sete efeitos inspirados no portfólio da Lohane (<https://llohs.github.io/llohs-dev/>), adaptados para a identidade âmbar/Linux daqui. **Nenhum deles é necessário para ler a página**: todos dependem de JS e todos morrem na media query de movimento reduzido.
+Efeitos inspirados no portfólio da Lohane (<https://llohs.github.io/llohs-dev/>), adaptados para a identidade âmbar/Linux daqui. **Nenhum deles é necessário para ler a página**: todos dependem de JS e todos morrem na media query de movimento reduzido.
 
 | efeito | onde | como funciona |
 |---|---|---|
@@ -297,8 +297,6 @@ Sete efeitos inspirados no portfólio da Lohane (<https://llohs.github.io/llohs-
 | **glitch RGB** | `.glitch` nos spans do h1 | três camadas: blocos opacos + cópias vermelha/ciano em faixas de `clip-path`, 500ms em `steps()`. Um pulso no fim do scramble e um a cada 9s |
 | **partículas** | `<canvas class="particulas">` | ver acima |
 | **CRT** | `.terminal::before` / `::after` | textura de scanlines + linha varrendo em 3.2s |
-| **tilt 3D** | `.projeto` | inclina até 6° seguindo o cursor, com brilho no ponto do mouse |
-| **ondulação + ímã** | `.btn` | círculo saindo do clique; o botão desliza na direção do cursor |
 
 **A tela de boot é CSS, não JS — de propósito.** A animação de saída (`boot-sai`, atraso `var(--boot-espera)`) está declarada no próprio elemento. Se o script do rodapé nunca rodar (erro, bloqueador, rede caindo no meio), a tela sai sozinha e a página não fica trancada atrás de um overlay preto. O JS só grava o `sessionStorage`, tira o nó do DOM e chama o scramble.
 
@@ -343,11 +341,7 @@ As faixas das duas cópias são complementares de propósito: quando a vermelha 
 
 As cores `--glitch-1` e `--glitch-2` são a **única** exceção à regra de "nenhuma cor fora da identidade": o efeito depende de ler como vermelho e ciano. Não troque junto com o tema.
 
-**Tilt: a perspectiva está na grade, não no cartão.** Se `perspective` ficasse em `.projeto`, cada cartão teria o próprio ponto de fuga e a fileira inteira pareceria torta. O tilt é ignorado se o cartão ainda não foi revelado (o `transform` naquele momento é o da animação de entrada) e se o botão do mouse está pressionado (a pessoa está selecionando texto).
-
-**O deslocamento magnético é pequeno de propósito** — 12% na horizontal, 22% na vertical. Passar muito disso faz o botão fugir do ponteiro, e o efeito vira um alvo móvel em cima de um link de verdade.
-
-Tilt e ímã só rodam em `pointer: fine`. No toque não existe "passar por cima": o dedo já é o clique.
+**Identidade Security Tooling.** O site segue a mesma identidade das ferramentas de segurança (design system *Security Tooling*): cantos retos (`--raio: 0`), linhas finas de 1px, marcadores quadrados desenhados com borda (para sair na impressão), dados em monoespaçada, e nada de vidro fosco, sombra, brilho, elevação no hover ou inclinação 3D. As regras ficam num bloco único no **fim** do CSS, procure por `IDENTIDADE "SECURITY TOOLING" NO SITE INTEIRO`: estando por último, vencem as regras antigas sem precisar apagá-las. Ficam de fora de propósito o título com glitch, a tela de boot, a arte do hero e a trama de pontos do fundo. O tilt dos cartões e o ímã/onda dos botões foram retirados: o script do tilt saiu, e o do ímã/onda continua no arquivo, mas é neutralizado pelo CSS (`transform: none !important` nos botões e `.ondulacao` escondida).
 
 **O glitch se repete a cada 9s, e o intervalo é o ponto.** O pulso está na função `pulsarGlitch()`, chamada em dois lugares: uma vez 850ms depois do scramble (para o glitch entrar só quando o texto já assentou) e depois num `setInterval` de 9s. O pulso dura 520ms, que é o tempo dos keyframes mais uma folga — tirar a classe antes disso cortaria o efeito no meio, e pior: o último quadro é o que zera a opacidade das cópias, então sair antes dele deixaria um bloco opaco parado por cima do título. O navegador só reinicia a animação depois que a classe sai, então esse número é o piso da repetição também.
 
