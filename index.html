@@ -487,6 +487,83 @@ a {
   --accent-2: #15803D;
 }
 
+/* IDENTIDADE "SECURITY TOOLING" NA SEÇÃO 04
+   A seção de segurança usa a mesma identidade das ferramentas de segurança
+   (design system Security Tooling): cantos retos, linhas finas de 1px,
+   quadrados como marcadores, dados em monoespaçada e nenhuma sombra,
+   brilho, inclinação 3D ou transparência. O resto do site mantém a
+   estética própria. Os marcadores são bordas, não fundos, para imprimir. */
+#seguranca {
+  --raio: 0;
+  --linha-forte: color-mix(in srgb, var(--line) 50%, var(--muted));
+}
+
+/* princípios: linhas de documento numeradas (04.1, 04.2...), não cartões */
+#seguranca .grade-seg { counter-reset: principio; gap: 0 clamp(1.5rem, 4vw, 3rem); }
+#seguranca .cartao-seg {
+  counter-increment: principio;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--linha-forte);
+  padding: 1.1rem 0 1.5rem;
+}
+#seguranca .cartao-seg:hover { transform: none; border-color: var(--linha-forte); }
+#seguranca .cartao-seg .icone { display: none; }
+#seguranca .cartao-seg h3 { display: flex; gap: .9rem; align-items: baseline; color: var(--text); }
+#seguranca .cartao-seg h3::before {
+  content: "04." counter(principio);
+  color: var(--muted);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* títulos de grupo: rótulo neutro com o quadrado verde da identidade */
+#seguranca .grupo-titulo { color: var(--muted); }
+#seguranca .grupo-titulo::before { content: ""; border: 4.5px solid var(--accent); }
+#seguranca .grupo-titulo::after { background: var(--linha-forte); }
+
+/* projeto: como o cabeçalho de um relatório, régua verde em cima e linha fina embaixo */
+#seguranca .projeto {
+  background: none;
+  border: 0;
+  border-top: 3px solid var(--accent);
+  border-bottom: 1px solid var(--line);
+  padding: 1rem 0 1.25rem;
+}
+#seguranca .projeto:hover { transform: none; box-shadow: none; border-color: var(--accent) transparent var(--line); }
+#seguranca .projeto .tilt-brilho { display: none; }
+#seguranca .projeto .tag {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  border: 0;
+  padding: 0;
+  color: var(--muted);
+  letter-spacing: .08em;
+}
+#seguranca .projeto .tag::before { content: ""; border: 4.5px solid var(--accent); }
+#seguranca .projeto h3 {
+  font-family: var(--f-sans);
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: -.01em;
+}
+#seguranca .projeto .stack { gap: 0; }
+#seguranca .projeto .stack span { background: none; padding: 0; }
+#seguranca .projeto .stack span + span::before { content: "·"; margin: 0 .55rem; color: var(--linha-forte); }
+#seguranca .projeto .repo { border-top-color: var(--line); }
+#seguranca .projeto .repo:hover { gap: .45rem; text-decoration: underline; text-underline-offset: 3px; }
+
+/* conceitos: lista de dados com linhas finas, não chips */
+#seguranca .conceitos { gap: 0 clamp(1.5rem, 4vw, 3rem); }
+#seguranca .conceitos li {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: .65rem 0;
+}
+#seguranca .conceitos li:hover { color: var(--text); border-color: var(--line); }
+#seguranca .conceitos li::before { content: ""; width: 0; height: 0; border: 3.5px solid var(--accent); }
+
 /* Esconde o idioma inativo. Sem data-lang (antes do script) vale o inglês.
    !important só aqui: o elemento visível mantém o display que já tinha. */
 :root:not([data-lang="pt"]) [data-l="pt"],
@@ -4338,7 +4415,8 @@ html.js .boot.boot-pulado {
      brilho, os dois vindos da posição do cursor dentro do cartão.
      --------------------------------------------------------------- */
   if (mouseDeVerdade && !semMovimento) {
-    document.querySelectorAll('.projeto').forEach(function (cartao) {
+    // A seção de segurança segue a identidade Security Tooling, que não inclina nem brilha.
+    document.querySelectorAll('#projetos .projeto, #jogos .projeto').forEach(function (cartao) {
       var brilho = document.createElement('div');
       brilho.className = 'tilt-brilho';
       cartao.appendChild(brilho);
