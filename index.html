@@ -487,83 +487,6 @@ a {
   --accent-2: #15803D;
 }
 
-/* IDENTIDADE "SECURITY TOOLING" NA SEÇÃO 04
-   A seção de segurança usa a mesma identidade das ferramentas de segurança
-   (design system Security Tooling): cantos retos, linhas finas de 1px,
-   quadrados como marcadores, dados em monoespaçada e nenhuma sombra,
-   brilho, inclinação 3D ou transparência. O resto do site mantém a
-   estética própria. Os marcadores são bordas, não fundos, para imprimir. */
-#seguranca {
-  --raio: 0;
-  --linha-forte: color-mix(in srgb, var(--line) 50%, var(--muted));
-}
-
-/* princípios: linhas de documento numeradas (04.1, 04.2...), não cartões */
-#seguranca .grade-seg { counter-reset: principio; gap: 0 clamp(1.5rem, 4vw, 3rem); }
-#seguranca .cartao-seg {
-  counter-increment: principio;
-  background: none;
-  border: 0;
-  border-top: 1px solid var(--linha-forte);
-  padding: 1.1rem 0 1.5rem;
-}
-#seguranca .cartao-seg:hover { transform: none; border-color: var(--linha-forte); }
-#seguranca .cartao-seg .icone { display: none; }
-#seguranca .cartao-seg h3 { display: flex; gap: .9rem; align-items: baseline; color: var(--text); }
-#seguranca .cartao-seg h3::before {
-  content: "04." counter(principio);
-  color: var(--muted);
-  font-weight: 500;
-  letter-spacing: 0;
-}
-
-/* títulos de grupo: rótulo neutro com o quadrado verde da identidade */
-#seguranca .grupo-titulo { color: var(--muted); }
-#seguranca .grupo-titulo::before { content: ""; border: 4.5px solid var(--accent); }
-#seguranca .grupo-titulo::after { background: var(--linha-forte); }
-
-/* projeto: como o cabeçalho de um relatório, régua verde em cima e linha fina embaixo */
-#seguranca .projeto {
-  background: none;
-  border: 0;
-  border-top: 3px solid var(--accent);
-  border-bottom: 1px solid var(--line);
-  padding: 1rem 0 1.25rem;
-}
-#seguranca .projeto:hover { transform: none; box-shadow: none; border-color: var(--accent) transparent var(--line); }
-#seguranca .projeto .tilt-brilho { display: none; }
-#seguranca .projeto .tag {
-  display: inline-flex;
-  align-items: center;
-  gap: .55rem;
-  border: 0;
-  padding: 0;
-  color: var(--muted);
-  letter-spacing: .08em;
-}
-#seguranca .projeto .tag::before { content: ""; border: 4.5px solid var(--accent); }
-#seguranca .projeto h3 {
-  font-family: var(--f-sans);
-  font-weight: 600;
-  text-transform: none;
-  letter-spacing: -.01em;
-}
-#seguranca .projeto .stack { gap: 0; }
-#seguranca .projeto .stack span { background: none; padding: 0; }
-#seguranca .projeto .stack span + span::before { content: "·"; margin: 0 .55rem; color: var(--linha-forte); }
-#seguranca .projeto .repo { border-top-color: var(--line); }
-#seguranca .projeto .repo:hover { gap: .45rem; text-decoration: underline; text-underline-offset: 3px; }
-
-/* conceitos: lista de dados com linhas finas, não chips */
-#seguranca .conceitos { gap: 0 clamp(1.5rem, 4vw, 3rem); }
-#seguranca .conceitos li {
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  padding: .65rem 0;
-}
-#seguranca .conceitos li:hover { color: var(--text); border-color: var(--line); }
-#seguranca .conceitos li::before { content: ""; width: 0; height: 0; border: 3.5px solid var(--accent); }
-
 /* Esconde o idioma inativo. Sem data-lang (antes do script) vale o inglês.
    !important só aqui: o elemento visível mantém o display que já tinha. */
 :root:not([data-lang="pt"]) [data-l="pt"],
@@ -2608,6 +2531,139 @@ html.js .boot.boot-pulado {
      visita nada pode ficar esperando */
   * { transition-delay: 0s !important; }
 }
+
+/* ==========================================================================
+   IDENTIDADE "SECURITY TOOLING" NO SITE INTEIRO
+   A mesma identidade das ferramentas de segurança (design system Security
+   Tooling): cantos retos, linhas finas de 1px, quadrados como marcadores,
+   dados em monoespaçada, nenhuma sombra, brilho, desfoque, gradiente de
+   enfeite ou inclinação 3D. Cada área mantém a sua cor (--accent).
+   Ficam de fora de propósito: o título com glitch, a tela de boot, a arte
+   do hero e o fundo com trama de pontos.
+   Este bloco vem por último no CSS para vencer as regras antigas sem
+   precisar apagá-las uma a uma; marcadores são bordas, não fundos, para
+   sobreviverem à impressão.
+   ========================================================================== */
+:root {
+  --raio: 0;
+  --linha-forte: color-mix(in srgb, var(--line) 50%, var(--muted));
+}
+:focus-visible { border-radius: 0; }
+
+/* barra do topo: sólida, sem vidro fosco */
+.topo { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.btn-tema { border-radius: 0; }
+.selo-vaga { border-radius: 0; }
+.selo-vaga .ponto { border-radius: 0; animation: none; box-shadow: none; }
+
+/* botões: retos e parados, sem brilho, sem atração magnética e sem onda */
+.btn, .btn:hover { transform: none !important; }
+.btn-cheio:hover { box-shadow: none; }
+.ondulacao { display: none; }
+.risco { border-radius: 0; }
+
+/* divisória entre faixas: linha cheia, sem degradê */
+.faixa::after { background: var(--line); }
+
+/* 01 sobre: terminal e números sem vidro, sombra ou elevação */
+.terminal { border-radius: 0; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+.terminal::after { box-shadow: none; }
+.term-barra i { border-radius: 0; }
+.numero:hover { transform: none; }
+.numero::before { background: var(--accent); }
+.numero-tux img { border-radius: 0; }
+
+/* filtros: rótulos retos; o ativo ganha o quadrado */
+.filtro { border-radius: 0; }
+
+/* títulos de grupo: rótulo neutro com o quadrado da cor da área */
+.grupo-titulo { color: var(--muted); }
+.grupo-titulo::before { content: ""; border: 4.5px solid var(--accent); }
+.grupo-titulo::after { background: var(--linha-forte); }
+
+/* projetos: como o cabeçalho de um relatório, régua de cor em cima e linha fina embaixo */
+.grade-projetos { perspective: none; }
+.projeto {
+  background: none;
+  border: 0;
+  border-top: 3px solid var(--accent);
+  border-bottom: 1px solid var(--line);
+  padding: 1rem 0 1.25rem;
+}
+.projeto:hover { transform: none; box-shadow: none; border-color: var(--accent) transparent var(--line); }
+.projeto::after, .tilt-brilho { display: none; }
+.projeto .tag {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  color: var(--muted);
+  letter-spacing: .08em;
+}
+.projeto .tag::before { content: ""; border: 4.5px solid var(--accent); }
+.projeto h3 {
+  font-family: var(--f-sans);
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: -.01em;
+}
+/* tecnologias como dados soltos: só espaço entre elas, para a quebra de linha não deixar separador órfão */
+.projeto .stack { gap: .3rem 1.1rem; }
+.projeto .stack span { background: none; border-radius: 0; padding: 0; }
+.projeto .repo:hover { gap: .45rem; text-decoration: underline; text-underline-offset: 3px; }
+/* reservado: a mesma régua, tracejada, porque o projeto ainda não existe */
+.projeto.reservado { border-top: 3px dashed var(--linha-forte); border-bottom: 1px solid var(--line); min-height: 0; }
+.projeto.reservado .tag::before { border-color: var(--linha-forte); }
+.projeto.reservado h3 { font-family: var(--f-sans); font-size: var(--t-card); color: var(--muted); }
+
+/* princípios (03 jogos e 04 segurança): linhas de documento numeradas */
+#jogos { --secao-num: "03"; }
+#seguranca { --secao-num: "04"; }
+.grade-seg { counter-reset: principio; gap: 0 clamp(1.5rem, 4vw, 3rem); }
+.cartao-seg {
+  counter-increment: principio;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--linha-forte);
+  padding: 1.1rem 0 1.5rem;
+}
+.cartao-seg:hover { transform: none; border-color: var(--linha-forte); }
+.cartao-seg .icone { display: none; }
+.cartao-seg h3 { display: flex; gap: .9rem; align-items: baseline; color: var(--text); }
+.cartao-seg h3::before {
+  content: var(--secao-num) "." counter(principio);
+  color: var(--muted);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* conceitos: lista de dados com linhas finas, não chips */
+.conceitos { gap: 0 clamp(1.5rem, 4vw, 3rem); }
+.conceitos li { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: .65rem 0; }
+.conceitos li:hover { color: var(--text); border-color: var(--line); }
+.conceitos li::before { content: ""; width: 0; height: 0; border: 3.5px solid var(--accent); }
+
+/* 05 stack: barras retas e cheias, logos e chips parados */
+.barra { border-radius: 0; }
+.barra i { border-radius: 0; background: var(--accent); box-shadow: none; }
+.grade-logos li:hover svg { transform: none; }
+.chip:hover { transform: none; }
+
+/* 06 trajetória: trilho cheio, marcos quadrados, sem anéis nem pulsação */
+.linha-tempo::before { background: var(--linha-forte); }
+.marco::before { border-radius: 0; box-shadow: none !important; }
+.marco-caixa { border-radius: 0; }
+.marco.agora .marco-caixa {
+  background: none;
+  border-color: transparent;
+  border-top: 3px solid var(--accent);
+}
+.marco:hover .marco-caixa { background: none; }
+.marco-tipo { border: 0; border-radius: 0; padding: 0; display: inline-flex; align-items: center; gap: .45rem; }
+.marco-tipo::before { content: ""; border: 3.5px solid var(--linha-forte); }
+.marco-selo::before { border-radius: 0; animation: none; box-shadow: none; }
 </style>
 </head>
 
@@ -4408,45 +4464,6 @@ html.js .boot.boot-pulado {
       attributeFilter: ['data-theme']
     });
   })();
-
-  /* ---------------------------------------------------------------
-     TILT 3D NOS CARTÕES DE PROJETO
-     A perspectiva está na grade (CSS). Aqui só a rotação e o ponto do
-     brilho, os dois vindos da posição do cursor dentro do cartão.
-     --------------------------------------------------------------- */
-  if (mouseDeVerdade && !semMovimento) {
-    // A seção de segurança segue a identidade Security Tooling, que não inclina nem brilha.
-    document.querySelectorAll('#projetos .projeto, #jogos .projeto').forEach(function (cartao) {
-      var brilho = document.createElement('div');
-      brilho.className = 'tilt-brilho';
-      cartao.appendChild(brilho);
-
-      var GRAUS = 6;
-
-      cartao.addEventListener('mousemove', function (evento) {
-        // botão pressionado: a pessoa está selecionando texto, não brincando
-        if (evento.buttons === 1) return;
-        // antes de revelar, o transform é da animação de entrada — não pisar nele
-        if (!cartao.classList.contains('revelado')) return;
-
-        var caixa = cartao.getBoundingClientRect();
-        var px = (evento.clientX - caixa.left) / caixa.width;
-        var py = (evento.clientY - caixa.top) / caixa.height;
-
-        cartao.style.transform =
-          'perspective(900px) rotateX(' + ((0.5 - py) * GRAUS * 2).toFixed(2) + 'deg)' +
-          ' rotateY(' + ((px - 0.5) * GRAUS * 2).toFixed(2) + 'deg)' +
-          ' translateY(-4px)';
-
-        cartao.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
-        cartao.style.setProperty('--my', (py * 100).toFixed(1) + '%');
-      });
-
-      function soltar() { cartao.style.transform = ''; }
-      cartao.addEventListener('mouseleave', soltar);
-      cartao.addEventListener('mousedown', soltar);
-    });
-  }
 
   /* ---------------------------------------------------------------
      BOTÕES: ONDULAÇÃO NO CLIQUE + ATRAÇÃO PELO CURSOR
