@@ -3289,6 +3289,28 @@ html.js .boot.boot-pulado {
             </article>
 
             <article class="projeto revelar" data-tag="seguranca">
+              <p class="tag"><span data-l="en">tool</span><span data-l="pt">ferramenta</span></p>
+              <h3>secretScanner</h3>
+              <p class="desc" data-l="en">Deleting a leaked key in the next commit does not remove it: it stays in
+                 git history. secretScanner finds credentials in the files and in every past commit, checks
+                 locked dependencies against the OSV vulnerability database with CVSS 3.1 scores and fixed
+                 versions, and reports to GitHub code scanning as a reusable Action.</p>
+              <p class="desc" data-l="pt">Apagar uma chave vazada no commit seguinte não a remove: ela fica no
+                 histórico do git. O secretScanner acha credenciais nos arquivos e em todos os commits, confere
+                 as dependências na base de vulnerabilidades OSV com nota CVSS 3.1 e versão corrigida, e envia
+                 o resultado ao code scanning do GitHub como uma Action reutilizável.</p>
+              <p class="stack"><span>Python</span><span>SARIF</span><span>GitHub Actions</span><span>pytest</span></p>
+              <a class="repo" href="https://github.com/Guitts8/secretScanner" target="_blank" rel="noopener noreferrer">
+                <span data-l="en">see repository</span><span data-l="pt">ver repositório</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17L17 7M17 7H8M17 7v9"/>
+                </svg>
+                <span class="so-leitor"><span data-l="en">for secretScanner (opens in a new tab)</span><span data-l="pt">de secretScanner (abre em nova aba)</span></span>
+              </a>
+            </article>
+
+            <article class="projeto revelar" data-tag="seguranca">
               <p class="tag">API</p>
               <h3>scoreLog</h3>
               <p class="desc" data-l="en">A leaderboard is only worth something if nobody can cheat it. scoreLog
@@ -3330,6 +3352,8 @@ html.js .boot.boot-pulado {
             <li><span data-l="en">log analysis</span><span data-l="pt">análise de log</span></li>
             <li><span data-l="en">email authentication (SPF, DKIM, DMARC)</span><span data-l="pt">autenticação de e-mail (SPF, DKIM, DMARC)</span></li>
             <li><span data-l="en">phishing triage</span><span data-l="pt">triagem de phishing</span></li>
+            <li><span data-l="en">secret scanning</span><span data-l="pt">detecção de segredos</span></li>
+            <li><span data-l="en">dependency auditing (SCA, CVSS)</span><span data-l="pt">auditoria de dependências (SCA, CVSS)</span></li>
             <li>troubleshooting</li>
             <li><span data-l="en">access control</span><span data-l="pt">controle de acesso</span></li>
             <li><span data-l="en">basic hardening</span><span data-l="pt">hardening básico</span></li>
