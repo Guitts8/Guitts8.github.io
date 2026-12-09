@@ -458,10 +458,17 @@ a {
 }
 
 /* SOTAQUE DE COR POR ÁREA
-   Mesma identidade, cor de destaque diferente em cada área: software fica
-   no âmbar do :root, jogos ganham fúcsia e segurança, verde de terminal.
+   Mesma identidade, cor de destaque diferente em cada área: software ganha
+   azul, jogos ganham fúcsia e segurança, verde de terminal. O âmbar do :root
+   fica para o resto do site, que fala da pessoa e não de uma área.
    Só --accent e --accent-2 são trocados, e só dentro da seção (e nos
    atalhos que levam até ela). Tudo o mais continua vindo do :root. */
+#projetos,
+.nav-links a[href="#projetos"],
+.sobrancelha a[href="#projetos"] {
+  --accent:   #60A5FA;
+  --accent-2: #2563EB;
+}
 #jogos,
 .nav-links a[href="#jogos"],
 .sobrancelha a[href="#jogos"] {
@@ -473,6 +480,12 @@ a {
 .sobrancelha a[href="#seguranca"] {
   --accent:   #4ADE80;
   --accent-2: #15803D;
+}
+:root[data-theme="light"] #projetos,
+:root[data-theme="light"] .nav-links a[href="#projetos"],
+:root[data-theme="light"] .sobrancelha a[href="#projetos"] {
+  --accent:   #1D4ED8;
+  --accent-2: #2563EB;
 }
 :root[data-theme="light"] #jogos,
 :root[data-theme="light"] .nav-links a[href="#jogos"],
